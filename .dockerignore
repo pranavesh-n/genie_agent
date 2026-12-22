@@ -1,0 +1,38 @@
+# Version control
+.git
+.gitignore
+
+# Local virtual environment & Python version pin (container uses Python 3.12)
+.venv
+.python-version
+
+# Secrets & local environment files (NEVER bake into Docker image)
+.env
+.env.*
+!.env.example
+
+# Python caches & build artifacts
+__pycache__
+*.py[cod]
+*$py.class
+*.egg-info
+build
+dist
+
+# Tests & dev caches
+tests
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.coverage
+htmlcov
+
+# Raw zip archive & IDE config
+*.zip
+.vscode
+.idea
+
+# Docs not required at runtime
+README.md
+DEPLOYMENT.md
+render.yaml

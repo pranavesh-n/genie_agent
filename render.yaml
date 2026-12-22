@@ -1,0 +1,41 @@
+# Render Blueprint — Single Docker Web Service (FastAPI REST API + Remote MCP Server at /mcp)
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: Twiggy Genie API
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      # Set rotated Neon PostgreSQL URLs in the Render Dashboard (NEVER commit secrets here)
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DB_POOL_SIZE
+        value: "5"
+      - key: DB_MAX_OVERFLOW
+        value: "5"
+      - key: DB_POOL_RECYCLE
+        value: "300"
+      - key: ACCESS_TOKEN_EXPIRE_HOURS
+        value: "168"
+      - key: EVAL_TOKEN_EXPIRE_HOURS
+        value: "24"
+      - key: ORDER_STAGE_SECONDS
+        value: "60"
+      - key: CONFIRMATION_EXPIRE_MINUTES
+        value: "5"
+      - key: HIGH_VALUE_ORDER_THRESHOLD
+        value: "2000"
+      - key: DATASET_DIR
+        value: data/dataset

@@ -1,0 +1,24 @@
+name: Keep Render Backend Awake
+
+on:
+  schedule:
+    # Ping every 10 minutes (Render Free sleeps after 15 min idle).
+    # Targets /ping instead of /health so Neon free compute can still scale to zero.
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ping lightweight keep-alive endpoint
+        env:
+          TARGET_URL: https://genie-agent.onrender.com/ping
+        run: |
+          code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 30 "$TARGET_URL")
+          echo "GET $TARGET_URL -> HTTP $code"
+          if [ "$code" -ne 200 ]; then
+            echo "Fallback: checking /health"
+            curl -fsS --max-time 30 "https://genie-agent.onrender.com/health"
+          fi

@@ -103,6 +103,11 @@ def root() -> dict[str, str]:
     }
 
 
+@app.get("/ping", tags=["system"], summary="Lightweight keep-alive ping (no database query)")
+def ping() -> dict[str, str]:
+    return {"status": "ok"}
+
+
 @app.get("/health", tags=["system"], summary="Health check including PostgreSQL connectivity")
 def health_check() -> JSONResponse:
     try:
